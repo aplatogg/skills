@@ -172,7 +172,9 @@ def redact(text: str) -> str:
                 text.rfind("\r", end, match.start()) + 1,
                 text.rfind("@", end, match.start()) + 1,
             )
-            url_match = URL_USER.search(text, bound, match.start())
+            url_match = None
+            for candidate in URL_USER.finditer(text, bound, match.start()):
+                url_match = candidate
             if url_match is not None:
                 between = text[url_match.end():match.start()]
                 # Require the URL userinfo and assignment to belong to the same password:

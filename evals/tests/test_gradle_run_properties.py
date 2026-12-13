@@ -123,6 +123,12 @@ def credentials(draw):
 @example(credential=('https://u:CANARY?bearer abc"api key":x@host', "https://u:[REDACTED]"))
 @example(
     credential=(
+        'https://host:8443/path https://u:CANARY?"api key": x@host',
+        "https://host:8443/path https://u:[REDACTED]",
+    ),
+)
+@example(
+    credential=(
         'https://host:8443/path failed; "api key": x@y',
         'https://host:8443/path failed; "api key": [REDACTED]',
     ),
